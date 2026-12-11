@@ -88,15 +88,16 @@ class TestServerClientSystem:
         login = f"reg_{uuid4().hex[:16]}"
         account = system_client.register(login, "somePassword")
         assert account is not None
-        assert account.active_session
-        system_client.logout(account)
+        assert account.active_session is not None
+        assert system_client.logout(account)
 
     def test_client_login_success(self, system_client):
         login = f"relogin_{uuid4().hex[:16]}"
         account = system_client.register(login, "somePassword")
-        system_client.logout(account)
+        assert account is not None
+        assert system_client.logout(account)
 
         account = system_client.login(login, "somePassword")
         assert account is not None
-        assert account.active_session
-        system_client.logout(account)
+        assert account.active_session is not None
+        assert system_client.logout(account)

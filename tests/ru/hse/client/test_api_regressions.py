@@ -1,11 +1,14 @@
 import base64
-from unittest.mock import patch
+from unittest.mock import create_autospec, patch
 
 import pytest
 import requests
 
+from ru.hse.IAccountDataSource import IAccountDataSource
+from ru.hse.IAuthorizationSource import IAuthorizationSource
 from ru.hse.OperationResponse import OperationResponse
 from ru.hse.client.ApiClient import ApiClient
+from ru.hse.client.Client import Client
 
 
 @pytest.mark.parametrize(
@@ -74,3 +77,17 @@ def test_http_timeout_becomes_connection_error():
     ):
         result = ApiClient("https://bank.example").get_balance("name", 10)
     assert result.code == OperationResponse.CONNECTION_ERROR
+
+
+def test_zero_session_is_valid_for_registration_and_logout():
+    auth = create_autospec(IAuthorizationSource, instance=True)
+    data = create_autospec(IAccountDataSource, instance=True)
+    auth.register.return_value = OperationResponse(OperationResponse.SUCCEED, 0)
+    auth.logout.return_value = OperationResponse(OperationResponse.SUCCEED)
+    client = Client(auth, data)
+
+    account = client.register("demo", "sample")
+    assert account is not None
+    assert account.active_session == 0
+    assert client.logout(account)
+    auth.logout.assert_called_once_with("demo", 0)
