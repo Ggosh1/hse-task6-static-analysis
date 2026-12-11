@@ -209,13 +209,13 @@ All done! ✨ 🍰 ✨
 [manager]	WARNING	Test in comment: or is not a test name or id, ignoring
 [manager]	WARNING	Test in comment: host is not a test name or id, ignoring
 [manager]	WARNING	Test in comment: options is not a test name or id, ignoring
-Run started:2026-12-11 22:28:22.227499+00:00
+Run started:2026-12-11 22:31:02.048333+00:00
 
 Test results:
 	No issues identified.
 
 Code scanned:
-	Total lines of code: 558
+	Total lines of code: 550
 	Total lines skipped (#nosec): 0
 	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 2
 
@@ -239,12 +239,12 @@ Files skipped (0):
 Код завершения **1**
 
 ~~~~text
-EE...................................................................... [ 92%]
-......                                                                   [100%]
+EE...................................................................... [ 91%]
+.......                                                                  [100%]
 ==================================== ERRORS ====================================
 ____ ERROR at setup of TestServerClientSystem.test_client_register_success _____
 
-tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x101920800>, _basetemp=PosixPath.../folders/sc/lmvptp5j5yb77jyzgvy3ld1m0000gn/T/pytest-of-georgii/pytest-1'), _retention_count=3, _retention_policy='all')
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x101f87fb0>, _basetemp=PosixPath.../folders/sc/lmvptp5j5yb77jyzgvy3ld1m0000gn/T/pytest-of-georgii/pytest-2'), _retention_count=3, _retention_policy='all')
 
     @pytest.fixture(scope="module")
     def server_url(tmp_path_factory) -> Iterator[str]:
@@ -291,7 +291,7 @@ tests/ru/hse/client/TestServerClientSystem.py:19: RuntimeError
 
 During handling of the above exception, another exception occurred:
 
-tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x101920800>, _basetemp=PosixPath.../folders/sc/lmvptp5j5yb77jyzgvy3ld1m0000gn/T/pytest-of-georgii/pytest-1'), _retention_count=3, _retention_policy='all')
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x101f87fb0>, _basetemp=PosixPath.../folders/sc/lmvptp5j5yb77jyzgvy3ld1m0000gn/T/pytest-of-georgii/pytest-2'), _retention_count=3, _retention_policy='all')
 
     @pytest.fixture(scope="module")
     def server_url(tmp_path_factory) -> Iterator[str]:
@@ -330,15 +330,15 @@ E               SLF4J(W): Found provider [ch.qos.logback.classic.spi.LogbackServ
 E               SLF4J(W): Found provider [org.slf4j.simple.SimpleServiceProvider@6438a396]
 E               SLF4J(W): See https://www.slf4j.org/codes.html#multiple_bindings for an explanation.
 E               SLF4J(I): Actual provider is of type [ch.qos.logback.classic.spi.LogbackServiceProvider@b1a58a3]
-E               01:28:22.667 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-E               01:28:22.823 [main] INFO  com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Driver does not support get/set network timeout for connections. (feature not supported)
-E               01:28:22.823 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.hsqldb.jdbc.JDBCConnection@53fdffa1
-E               01:28:22.824 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+E               01:31:02.497 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+E               01:31:02.658 [main] INFO  com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Driver does not support get/set network timeout for connections. (feature not supported)
+E               01:31:02.659 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.hsqldb.jdbc.JDBCConnection@53fdffa1
+E               01:31:02.659 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
 E               Тестовые данные добавлены.
-E               01:28:22.895 [main] INFO  io.javalin.Javalin - Starting Javalin ...
-E               01:28:22.896 [main] INFO  org.eclipse.jetty.server.Server - jetty-11.0.25; built: 2025-03-13T00:15:57.301Z; git: a2e9fae3ad8320f2a713d4fa29bba356a99d1295; jvm 21.0.8+9-b1038.73
-E               01:28:22.905 [main] ERROR io.javalin.Javalin - Failed to start Javalin
-E               01:28:22.905 [main] INFO  org.eclipse.jetty.server.Server - Stopped Server@1afdd473{STOPPING}[11.0.25,sto=0]
+E               01:31:02.735 [main] INFO  io.javalin.Javalin - Starting Javalin ...
+E               01:31:02.736 [main] INFO  org.eclipse.jetty.server.Server - jetty-11.0.25; built: 2025-03-13T00:15:57.301Z; git: a2e9fae3ad8320f2a713d4fa29bba356a99d1295; jvm 21.0.8+9-b1038.73
+E               01:31:02.745 [main] ERROR io.javalin.Javalin - Failed to start Javalin
+E               01:31:02.745 [main] INFO  org.eclipse.jetty.server.Server - Stopped Server@1afdd473{STOPPING}[11.0.25,sto=0]
 E               Exception in thread "main" io.javalin.util.JavalinBindException: Port already in use. Make sure no other process is using port 0 and try again.
 E               	at io.javalin.jetty.JettyServer.start(JettyServer.kt:105)
 E               	at io.javalin.Javalin.start(Javalin.java:123)
@@ -374,7 +374,7 @@ E               	... 19 more
 tests/ru/hse/client/TestServerClientSystem.py:72: Failed
 ______ ERROR at setup of TestServerClientSystem.test_client_login_success ______
 
-tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x101920800>, _basetemp=PosixPath.../folders/sc/lmvptp5j5yb77jyzgvy3ld1m0000gn/T/pytest-of-georgii/pytest-1'), _retention_count=3, _retention_policy='all')
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x101f87fb0>, _basetemp=PosixPath.../folders/sc/lmvptp5j5yb77jyzgvy3ld1m0000gn/T/pytest-of-georgii/pytest-2'), _retention_count=3, _retention_policy='all')
 
     @pytest.fixture(scope="module")
     def server_url(tmp_path_factory) -> Iterator[str]:
@@ -421,7 +421,7 @@ tests/ru/hse/client/TestServerClientSystem.py:19: RuntimeError
 
 During handling of the above exception, another exception occurred:
 
-tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x101920800>, _basetemp=PosixPath.../folders/sc/lmvptp5j5yb77jyzgvy3ld1m0000gn/T/pytest-of-georgii/pytest-1'), _retention_count=3, _retention_policy='all')
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x101f87fb0>, _basetemp=PosixPath.../folders/sc/lmvptp5j5yb77jyzgvy3ld1m0000gn/T/pytest-of-georgii/pytest-2'), _retention_count=3, _retention_policy='all')
 
     @pytest.fixture(scope="module")
     def server_url(tmp_path_factory) -> Iterator[str]:
@@ -460,15 +460,15 @@ E               SLF4J(W): Found provider [ch.qos.logback.classic.spi.LogbackServ
 E               SLF4J(W): Found provider [org.slf4j.simple.SimpleServiceProvider@6438a396]
 E               SLF4J(W): See https://www.slf4j.org/codes.html#multiple_bindings for an explanation.
 E               SLF4J(I): Actual provider is of type [ch.qos.logback.classic.spi.LogbackServiceProvider@b1a58a3]
-E               01:28:22.667 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-E               01:28:22.823 [main] INFO  com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Driver does not support get/set network timeout for connections. (feature not supported)
-E               01:28:22.823 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.hsqldb.jdbc.JDBCConnection@53fdffa1
-E               01:28:22.824 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+E               01:31:02.497 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+E               01:31:02.658 [main] INFO  com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Driver does not support get/set network timeout for connections. (feature not supported)
+E               01:31:02.659 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.hsqldb.jdbc.JDBCConnection@53fdffa1
+E               01:31:02.659 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
 E               Тестовые данные добавлены.
-E               01:28:22.895 [main] INFO  io.javalin.Javalin - Starting Javalin ...
-E               01:28:22.896 [main] INFO  org.eclipse.jetty.server.Server - jetty-11.0.25; built: 2025-03-13T00:15:57.301Z; git: a2e9fae3ad8320f2a713d4fa29bba356a99d1295; jvm 21.0.8+9-b1038.73
-E               01:28:22.905 [main] ERROR io.javalin.Javalin - Failed to start Javalin
-E               01:28:22.905 [main] INFO  org.eclipse.jetty.server.Server - Stopped Server@1afdd473{STOPPING}[11.0.25,sto=0]
+E               01:31:02.735 [main] INFO  io.javalin.Javalin - Starting Javalin ...
+E               01:31:02.736 [main] INFO  org.eclipse.jetty.server.Server - jetty-11.0.25; built: 2025-03-13T00:15:57.301Z; git: a2e9fae3ad8320f2a713d4fa29bba356a99d1295; jvm 21.0.8+9-b1038.73
+E               01:31:02.745 [main] ERROR io.javalin.Javalin - Failed to start Javalin
+E               01:31:02.745 [main] INFO  org.eclipse.jetty.server.Server - Stopped Server@1afdd473{STOPPING}[11.0.25,sto=0]
 E               Exception in thread "main" io.javalin.util.JavalinBindException: Port already in use. Make sure no other process is using port 0 and try again.
 E               	at io.javalin.jetty.JettyServer.start(JettyServer.kt:105)
 E               	at io.javalin.Javalin.start(Javalin.java:123)
@@ -505,7 +505,7 @@ tests/ru/hse/client/TestServerClientSystem.py:72: Failed
 =========================== short test summary info ============================
 ERROR tests/ru/hse/client/TestServerClientSystem.py::TestServerClientSystem::test_client_register_success
 ERROR tests/ru/hse/client/TestServerClientSystem.py::TestServerClientSystem::test_client_login_success
-76 passed, 2 errors in 5.81s
+77 passed, 2 errors in 5.78s
 ~~~~
 
 Цепочка остановилась на первой неуспешной проверке.
@@ -513,14 +513,14 @@ ERROR tests/ru/hse/client/TestServerClientSystem.py::TestServerClientSystem::tes
 ## Дополнительные проверки локально
 
 Команда `pytest -q --ignore=tests/ru/hse/client/TestServerClientSystem.py`  
-Код завершения **0**, 76 тестов прошли.
+Код завершения **0**, 77 тестов прошли.
 
 ### `vulture tests`
 
 Код завершения **3**
 
 ~~~~text
-tests/ru/hse/client/test_api_regressions.py:56: unused attribute 'text' (60% confidence)
+tests/ru/hse/client/test_api_regressions.py:59: unused attribute 'text' (60% confidence)
 tests/ru/hse/client/TestServerlessAccountManagerAuth.py:125: unused attribute 'side_effect' (60% confidence)
 tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:111: unused attribute 'side_effect' (60% confidence)
 tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:266: unused attribute 'side_effect' (60% confidence)
@@ -538,7 +538,7 @@ tests/ru/hse/client/TestServerlessClientIntegrationData.py:603: unused attribute
 [main]	INFO	cli include tests: None
 [main]	INFO	cli exclude tests: None
 [main]	INFO	running on Python 3.12.10
-Run started:2026-12-11 22:28:41.912223+00:00
+Run started:2026-12-11 22:31:13.967417+00:00
 
 Test results:
 >> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
@@ -575,7 +575,7 @@ Test results:
    Location: tests/ru/hse/client/TestServerClientSystem.py:90:8
 89	        account = system_client.register(login, "somePassword")
 90	        assert account is not None
-91	        assert account.active_session
+91	        assert account.active_session is not None
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -584,18 +584,38 @@ Test results:
    More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
    Location: tests/ru/hse/client/TestServerClientSystem.py:91:8
 90	        assert account is not None
-91	        assert account.active_session
-92	        system_client.logout(account)
+91	        assert account.active_session is not None
+92	        assert system_client.logout(account)
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
    Severity: Low   Confidence: High
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
-   Location: tests/ru/hse/client/TestServerClientSystem.py:100:8
-99	        account = system_client.login(login, "somePassword")
-100	        assert account is not None
-101	        assert account.active_session
+   Location: tests/ru/hse/client/TestServerClientSystem.py:92:8
+91	        assert account.active_session is not None
+92	        assert system_client.logout(account)
+93	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerClientSystem.py:97:8
+96	        account = system_client.register(login, "somePassword")
+97	        assert account is not None
+98	        assert system_client.logout(account)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerClientSystem.py:98:8
+97	        assert account is not None
+98	        assert system_client.logout(account)
+99	
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
@@ -603,9 +623,28 @@ Test results:
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
    Location: tests/ru/hse/client/TestServerClientSystem.py:101:8
-100	        assert account is not None
-101	        assert account.active_session
-102	        system_client.logout(account)
+100	        account = system_client.login(login, "somePassword")
+101	        assert account is not None
+102	        assert account.active_session is not None
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerClientSystem.py:102:8
+101	        assert account is not None
+102	        assert account.active_session is not None
+103	        assert system_client.logout(account)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/TestServerClientSystem.py:103:8
+102	        assert account.active_session is not None
+103	        assert system_client.logout(account)
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -2568,154 +2607,185 @@ Test results:
    Severity: Low   Confidence: High
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
-   Location: tests/ru/hse/client/test_api_regressions.py:31:4
-30	    result = OperationResponse.from_string(wire)
-31	    assert result.code == OperationResponse.SUCCEED
-32	    assert type(result.body) is type(value)
-
---------------------------------------------------
->> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
-   Severity: Low   Confidence: High
-   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
-   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
-   Location: tests/ru/hse/client/test_api_regressions.py:32:4
-31	    assert result.code == OperationResponse.SUCCEED
-32	    assert type(result.body) is type(value)
-33	    assert result.body == value
-
---------------------------------------------------
->> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
-   Severity: Low   Confidence: High
-   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
-   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
-   Location: tests/ru/hse/client/test_api_regressions.py:33:4
-32	    assert type(result.body) is type(value)
-33	    assert result.body == value
-34	    assert (
-
---------------------------------------------------
->> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
-   Severity: Low   Confidence: High
-   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
-   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
    Location: tests/ru/hse/client/test_api_regressions.py:34:4
-33	    assert result.body == value
-34	    assert (
-35	        OperationResponse(OperationResponse.SUCCEED, value).to_result_string() == wire
-36	    )
-37	
+33	    result = OperationResponse.from_string(wire)
+34	    assert result.code == OperationResponse.SUCCEED
+35	    assert type(result.body) is type(value)
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
    Severity: Low   Confidence: High
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
-   Location: tests/ru/hse/client/test_api_regressions.py:43:4
-42	    decoded = OperationResponse.from_string(result.to_result_string())
-43	    assert decoded.code == OperationResponse.INCORRECT_RESPONSE
-44	    assert str(decoded) == "INCORRECT RESPONCE[UNDEFINED ERROR[detail|more]]"
+   Location: tests/ru/hse/client/test_api_regressions.py:35:4
+34	    assert result.code == OperationResponse.SUCCEED
+35	    assert type(result.body) is type(value)
+36	    assert result.body == value
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
    Severity: Low   Confidence: High
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
-   Location: tests/ru/hse/client/test_api_regressions.py:44:4
-43	    assert decoded.code == OperationResponse.INCORRECT_RESPONSE
-44	    assert str(decoded) == "INCORRECT RESPONCE[UNDEFINED ERROR[detail|more]]"
-45	
+   Location: tests/ru/hse/client/test_api_regressions.py:36:4
+35	    assert type(result.body) is type(value)
+36	    assert result.body == value
+37	    assert (
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
    Severity: Low   Confidence: High
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
-   Location: tests/ru/hse/client/test_api_regressions.py:49:4
-48	    result = OperationResponse.from_string("0|2|bad base64")
-49	    assert result.code == OperationResponse.UNDEFINED_ERROR
-50	
+   Location: tests/ru/hse/client/test_api_regressions.py:37:4
+36	    assert result.body == value
+37	    assert (
+38	        OperationResponse(OperationResponse.SUCCEED, value).to_result_string() == wire
+39	    )
+40	
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
    Severity: Low   Confidence: High
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
-   Location: tests/ru/hse/client/test_api_regressions.py:59:4
-58	
-59	    assert result.code == OperationResponse.SUCCEED
-60	    assert post.call_args.args == (f"https://bank.example/account/{operation}",)
+   Location: tests/ru/hse/client/test_api_regressions.py:46:4
+45	    decoded = OperationResponse.from_string(result.to_result_string())
+46	    assert decoded.code == OperationResponse.INCORRECT_RESPONSE
+47	    assert str(decoded) == "INCORRECT RESPONCE[UNDEFINED ERROR[detail|more]]"
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
    Severity: Low   Confidence: High
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
-   Location: tests/ru/hse/client/test_api_regressions.py:60:4
-59	    assert result.code == OperationResponse.SUCCEED
-60	    assert post.call_args.args == (f"https://bank.example/account/{operation}",)
-61	    assert post.call_args.kwargs["json"] == {
+   Location: tests/ru/hse/client/test_api_regressions.py:47:4
+46	    assert decoded.code == OperationResponse.INCORRECT_RESPONSE
+47	    assert str(decoded) == "INCORRECT RESPONCE[UNDEFINED ERROR[detail|more]]"
+48	
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
    Severity: Low   Confidence: High
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
-   Location: tests/ru/hse/client/test_api_regressions.py:61:4
-60	    assert post.call_args.args == (f"https://bank.example/account/{operation}",)
-61	    assert post.call_args.kwargs["json"] == {
-62	        "login": "name",
-63	        "session": 10,
-64	        "amount": 7.5,
-65	    }
-66	    assert all(value > 0 for value in post.call_args.kwargs["timeout"])
+   Location: tests/ru/hse/client/test_api_regressions.py:52:4
+51	    result = OperationResponse.from_string("0|2|bad base64")
+52	    assert result.code == OperationResponse.UNDEFINED_ERROR
+53	
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
    Severity: Low   Confidence: High
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
-   Location: tests/ru/hse/client/test_api_regressions.py:66:4
-65	    }
-66	    assert all(value > 0 for value in post.call_args.kwargs["timeout"])
-67	    assert post.call_args.kwargs.get("verify", True) is True
+   Location: tests/ru/hse/client/test_api_regressions.py:62:4
+61	
+62	    assert result.code == OperationResponse.SUCCEED
+63	    assert post.call_args.args == (f"https://bank.example/account/{operation}",)
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
    Severity: Low   Confidence: High
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
-   Location: tests/ru/hse/client/test_api_regressions.py:67:4
-66	    assert all(value > 0 for value in post.call_args.kwargs["timeout"])
-67	    assert post.call_args.kwargs.get("verify", True) is True
-68	
+   Location: tests/ru/hse/client/test_api_regressions.py:63:4
+62	    assert result.code == OperationResponse.SUCCEED
+63	    assert post.call_args.args == (f"https://bank.example/account/{operation}",)
+64	    assert post.call_args.kwargs["json"] == {
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
    Severity: Low   Confidence: High
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
-   Location: tests/ru/hse/client/test_api_regressions.py:76:4
-75	        result = ApiClient("https://bank.example").get_balance("name", 10)
-76	    assert result.code == OperationResponse.CONNECTION_ERROR
+   Location: tests/ru/hse/client/test_api_regressions.py:64:4
+63	    assert post.call_args.args == (f"https://bank.example/account/{operation}",)
+64	    assert post.call_args.kwargs["json"] == {
+65	        "login": "name",
+66	        "session": 10,
+67	        "amount": 7.5,
+68	    }
+69	    assert all(value > 0 for value in post.call_args.kwargs["timeout"])
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/test_api_regressions.py:69:4
+68	    }
+69	    assert all(value > 0 for value in post.call_args.kwargs["timeout"])
+70	    assert post.call_args.kwargs.get("verify", True) is True
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/test_api_regressions.py:70:4
+69	    assert all(value > 0 for value in post.call_args.kwargs["timeout"])
+70	    assert post.call_args.kwargs.get("verify", True) is True
+71	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/test_api_regressions.py:79:4
+78	        result = ApiClient("https://bank.example").get_balance("name", 10)
+79	    assert result.code == OperationResponse.CONNECTION_ERROR
+80	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/test_api_regressions.py:90:4
+89	    account = client.register("demo", "sample")
+90	    assert account is not None
+91	    assert account.active_session == 0
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/test_api_regressions.py:91:4
+90	    assert account is not None
+91	    assert account.active_session == 0
+92	    assert client.logout(account)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
+   Location: tests/ru/hse/client/test_api_regressions.py:92:4
+91	    assert account.active_session == 0
+92	    assert client.logout(account)
+93	    auth.logout.assert_called_once_with("demo", 0)
 
 --------------------------------------------------
 
 Code scanned:
-	Total lines of code: 1384
+	Total lines of code: 1399
 	Total lines skipped (#nosec): 0
 	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
 
 Run metrics:
 	Total issues (by severity):
 		Undefined: 0
-		Low: 190
+		Low: 197
 		Medium: 0
 		High: 0
 	Total issues (by confidence):
 		Undefined: 0
 		Low: 0
 		Medium: 33
-		High: 157
+		High: 164
 Files skipped (0):
 ~~~~
 
