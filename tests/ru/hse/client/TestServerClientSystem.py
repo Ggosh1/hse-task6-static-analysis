@@ -1,7 +1,8 @@
 import os
+import re
 import shutil
-import socket
 import time
+from collections.abc import Iterator
 from pathlib import Path
 from subprocess import PIPE, STDOUT, Popen, TimeoutExpired
 from uuid import uuid4
@@ -11,17 +12,21 @@ import pytest
 from ru.hse.client.Client import Client
 
 
-def _wait_port(process: Popen, host: str, port: int, timeout: float = 20.0) -> None:
+def _wait_server(process: Popen, log_path: Path, timeout: float = 30.0) -> str:
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         if process.poll() is not None:
             raise RuntimeError(f"Java server exited with code {process.returncode}")
-        try:
-            with socket.create_connection((host, port), timeout=0.3):
-                return
-        except OSError:
-            time.sleep(0.1)
-    raise RuntimeError(f"Server did not listen on {host}:{port} within {timeout}s")
+
+        output = log_path.read_text(encoding="utf-8", errors="replace")
+        port = re.search(r"Listening on http://localhost:(\d+)\b", output)
+        # Jetty can accept TCP connections before ApiServer registers its routes.
+        if port and "Server is running on http://localhost:" in output:
+            return f"http://127.0.0.1:{port[1]}"
+        time.sleep(0.1)
+    raise RuntimeError(
+        f"Java server did not register its HTTP routes within {timeout}s"
+    )
 
 
 def _stop(process: Popen) -> None:
@@ -36,54 +41,62 @@ def _stop(process: Popen) -> None:
             process.wait()
 
 
+@pytest.fixture(scope="module")
+def server_url(tmp_path_factory) -> Iterator[str]:
+    external_url = os.getenv("SERVER_URL")
+    if external_url:
+        yield external_url
+        return
+
+    java = shutil.which("java")
+    if java is None:
+        pytest.fail("JDK 17 or newer is required for the Java integration tests")
+
+    project_root = Path(__file__).resolve().parents[4]
+    jar = project_root / "server" / "HomeTask04Java.jar"
+    server_workdir = tmp_path_factory.mktemp("java-server")
+    log_path = server_workdir / "server.log"
+
+    with log_path.open("w", encoding="utf-8") as log, Popen(
+        [str(Path(java).resolve()), "-jar", str(jar), "0"],
+        cwd=server_workdir,
+        stdin=PIPE,
+        stdout=log,
+        stderr=STDOUT,
+        text=True,
+    ) as process:
+        try:
+            url = _wait_server(process, log_path)
+            yield url
+        except RuntimeError as error:
+            pytest.fail(
+                f"{error}\n{log_path.read_text(encoding='utf-8', errors='replace')}"
+            )
+        finally:
+            _stop(process)
+
+
+@pytest.fixture
+def system_client(server_url, monkeypatch) -> Client:
+    if not os.getenv("SERVER_URL"):
+        monkeypatch.setenv("no_proxy", "127.0.0.1,localhost")
+    return Client(server_url, None)
+
+
 class TestServerClientSystem:
-    @pytest.fixture(scope="module", autouse=True)
-    def server_for_tests(self, tmp_path_factory):
-        if os.getenv("SERVER_URL"):
-            yield
-            return
-
-        java = shutil.which("java")
-        if java is None:
-            pytest.fail("JDK 17 or newer is required for the Java integration tests")
-
-        project_root = Path(__file__).resolve().parents[4]
-        jar = project_root / "server" / "HomeTask04Java.jar"
-        server_workdir = tmp_path_factory.mktemp("java-server")
-        log_path = server_workdir / "server.log"
-
-        with log_path.open("w") as log, Popen(
-            [str(Path(java).resolve()), "-jar", str(jar)],
-            cwd=server_workdir,
-            stdin=PIPE,
-            stdout=log,
-            stderr=STDOUT,
-            text=True,
-        ) as process:
-            try:
-                _wait_port(process, "127.0.0.1", 7000)
-                yield
-            except RuntimeError as error:
-                pytest.fail(f"{error}\n{log_path.read_text(errors='replace')}")
-            finally:
-                _stop(process)
-
-    def setup_method(self):
-        self.client = Client(os.getenv("SERVER_URL", "http://127.0.0.1:7000"), None)
-
-    def test_client_register_success(self):
-        login = f"loginRegisterCorrect_{uuid4().hex}"
-        account = self.client.register(login, "somePassword")
+    def test_client_register_success(self, system_client):
+        login = f"reg_{uuid4().hex[:16]}"
+        account = system_client.register(login, "somePassword")
         assert account is not None
         assert account.active_session
-        self.client.logout(account)
+        system_client.logout(account)
 
-    def test_client_login_success(self):
-        login = f"loginCorrectForRelogin_{uuid4().hex}"
-        account = self.client.register(login, "somePassword")
-        self.client.logout(account)
+    def test_client_login_success(self, system_client):
+        login = f"relogin_{uuid4().hex[:16]}"
+        account = system_client.register(login, "somePassword")
+        system_client.logout(account)
 
-        account = self.client.login(login, "somePassword")
+        account = system_client.login(login, "somePassword")
         assert account is not None
         assert account.active_session
-        self.client.logout(account)
+        system_client.logout(account)
