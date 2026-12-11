@@ -209,7 +209,7 @@ All done! ✨ 🍰 ✨
 [manager]	WARNING	Test in comment: or is not a test name or id, ignoring
 [manager]	WARNING	Test in comment: host is not a test name or id, ignoring
 [manager]	WARNING	Test in comment: options is not a test name or id, ignoring
-Run started:2026-12-11 22:11:16.624560+00:00
+Run started:2026-12-11 22:28:22.227499+00:00
 
 Test results:
 	No issues identified.
@@ -244,13 +244,13 @@ EE...................................................................... [ 92%]
 ==================================== ERRORS ====================================
 ____ ERROR at setup of TestServerClientSystem.test_client_register_success _____
 
-self = <TestServerClientSystem.TestServerClientSystem object at 0x1034de450>
-tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1034de900>, _basetemp=PosixPath.../folders/sc/lmvptp5j5yb77jyzgvy3ld1m0000gn/T/pytest-of-georgii/pytest-0'), _retention_count=3, _retention_policy='all')
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x101920800>, _basetemp=PosixPath.../folders/sc/lmvptp5j5yb77jyzgvy3ld1m0000gn/T/pytest-of-georgii/pytest-1'), _retention_count=3, _retention_policy='all')
 
-    @pytest.fixture(scope="module", autouse=True)
-    def server_for_tests(self, tmp_path_factory):
-        if os.getenv("SERVER_URL"):
-            yield
+    @pytest.fixture(scope="module")
+    def server_url(tmp_path_factory) -> Iterator[str]:
+        external_url = os.getenv("SERVER_URL")
+        if external_url:
+            yield external_url
             return
     
         java = shutil.which("java")
@@ -262,8 +262,8 @@ tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing
         server_workdir = tmp_path_factory.mktemp("java-server")
         log_path = server_workdir / "server.log"
     
-        with log_path.open("w") as log, Popen(
-            [str(Path(java).resolve()), "-jar", str(jar)],
+        with log_path.open("w", encoding="utf-8") as log, Popen(
+            [str(Path(java).resolve()), "-jar", str(jar), "0"],
             cwd=server_workdir,
             stdin=PIPE,
             stdout=log,
@@ -271,32 +271,33 @@ tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing
             text=True,
         ) as process:
             try:
->               _wait_port(process, "127.0.0.1", 7000)
+>               url = _wait_server(process, log_path)
 
-tests/ru/hse/client/TestServerClientSystem.py:64: 
+tests/ru/hse/client/TestServerClientSystem.py:69: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 process = <Popen: returncode: 1 args: ['<java-home>...>
-host = '127.0.0.1', port = 7000, timeout = 20.0
+log_path = PosixPath('<pytest-temp>')
+timeout = 30.0
 
-    def _wait_port(process: Popen, host: str, port: int, timeout: float = 20.0) -> None:
+    def _wait_server(process: Popen, log_path: Path, timeout: float = 30.0) -> str:
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
             if process.poll() is not None:
 >               raise RuntimeError(f"Java server exited with code {process.returncode}")
 E               RuntimeError: Java server exited with code 1
 
-tests/ru/hse/client/TestServerClientSystem.py:18: RuntimeError
+tests/ru/hse/client/TestServerClientSystem.py:19: RuntimeError
 
 During handling of the above exception, another exception occurred:
 
-self = <TestServerClientSystem.TestServerClientSystem object at 0x1034de450>
-tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1034de900>, _basetemp=PosixPath.../folders/sc/lmvptp5j5yb77jyzgvy3ld1m0000gn/T/pytest-of-georgii/pytest-0'), _retention_count=3, _retention_policy='all')
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x101920800>, _basetemp=PosixPath.../folders/sc/lmvptp5j5yb77jyzgvy3ld1m0000gn/T/pytest-of-georgii/pytest-1'), _retention_count=3, _retention_policy='all')
 
-    @pytest.fixture(scope="module", autouse=True)
-    def server_for_tests(self, tmp_path_factory):
-        if os.getenv("SERVER_URL"):
-            yield
+    @pytest.fixture(scope="module")
+    def server_url(tmp_path_factory) -> Iterator[str]:
+        external_url = os.getenv("SERVER_URL")
+        if external_url:
+            yield external_url
             return
     
         java = shutil.which("java")
@@ -308,8 +309,8 @@ tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing
         server_workdir = tmp_path_factory.mktemp("java-server")
         log_path = server_workdir / "server.log"
     
-        with log_path.open("w") as log, Popen(
-            [str(Path(java).resolve()), "-jar", str(jar)],
+        with log_path.open("w", encoding="utf-8") as log, Popen(
+            [str(Path(java).resolve()), "-jar", str(jar), "0"],
             cwd=server_workdir,
             stdin=PIPE,
             stdout=log,
@@ -317,32 +318,34 @@ tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing
             text=True,
         ) as process:
             try:
-                _wait_port(process, "127.0.0.1", 7000)
-                yield
+                url = _wait_server(process, log_path)
+                yield url
             except RuntimeError as error:
->               pytest.fail(f"{error}\n{log_path.read_text(errors='replace')}")
+>               pytest.fail(
+                    f"{error}\n{log_path.read_text(encoding='utf-8', errors='replace')}"
+                )
 E               Failed: Java server exited with code 1
 E               SLF4J(W): Class path contains multiple SLF4J providers.
 E               SLF4J(W): Found provider [ch.qos.logback.classic.spi.LogbackServiceProvider@b1a58a3]
 E               SLF4J(W): Found provider [org.slf4j.simple.SimpleServiceProvider@6438a396]
 E               SLF4J(W): See https://www.slf4j.org/codes.html#multiple_bindings for an explanation.
 E               SLF4J(I): Actual provider is of type [ch.qos.logback.classic.spi.LogbackServiceProvider@b1a58a3]
-E               01:11:17.854 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-E               01:11:18.013 [main] INFO  com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Driver does not support get/set network timeout for connections. (feature not supported)
-E               01:11:18.013 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.hsqldb.jdbc.JDBCConnection@53fdffa1
-E               01:11:18.013 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+E               01:28:22.667 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+E               01:28:22.823 [main] INFO  com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Driver does not support get/set network timeout for connections. (feature not supported)
+E               01:28:22.823 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.hsqldb.jdbc.JDBCConnection@53fdffa1
+E               01:28:22.824 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
 E               Тестовые данные добавлены.
-E               01:11:18.089 [main] INFO  io.javalin.Javalin - Starting Javalin ...
-E               01:11:18.089 [main] INFO  org.eclipse.jetty.server.Server - jetty-11.0.25; built: 2025-03-13T00:15:57.301Z; git: a2e9fae3ad8320f2a713d4fa29bba356a99d1295; jvm 21.0.8+9-b1038.73
-E               01:11:18.101 [main] ERROR io.javalin.Javalin - Failed to start Javalin
-E               01:11:18.101 [main] INFO  org.eclipse.jetty.server.Server - Stopped Server@1afdd473{STOPPING}[11.0.25,sto=0]
-E               Exception in thread "main" io.javalin.util.JavalinBindException: Port already in use. Make sure no other process is using port 7000 and try again.
+E               01:28:22.895 [main] INFO  io.javalin.Javalin - Starting Javalin ...
+E               01:28:22.896 [main] INFO  org.eclipse.jetty.server.Server - jetty-11.0.25; built: 2025-03-13T00:15:57.301Z; git: a2e9fae3ad8320f2a713d4fa29bba356a99d1295; jvm 21.0.8+9-b1038.73
+E               01:28:22.905 [main] ERROR io.javalin.Javalin - Failed to start Javalin
+E               01:28:22.905 [main] INFO  org.eclipse.jetty.server.Server - Stopped Server@1afdd473{STOPPING}[11.0.25,sto=0]
+E               Exception in thread "main" io.javalin.util.JavalinBindException: Port already in use. Make sure no other process is using port 0 and try again.
 E               	at io.javalin.jetty.JettyServer.start(JettyServer.kt:105)
 E               	at io.javalin.Javalin.start(Javalin.java:123)
 E               	at ru.hse.server.ApiServer.<init>(ApiServer.java:18)
 E               	at ru.hse.server.Server.start(Server.java:16)
 E               	at ru.hse.server.Server.main(Server.java:28)
-E               Caused by: java.io.IOException: Failed to bind to 0.0.0.0/0.0.0.0:7000
+E               Caused by: java.io.IOException: Failed to bind to 0.0.0.0/0.0.0.0:0
 E               	at org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:344)
 E               	at org.eclipse.jetty.server.ServerConnector.open(ServerConnector.java:304)
 E               	at org.eclipse.jetty.server.Server.lambda$doStart$0(Server.java:402)
@@ -368,16 +371,16 @@ E               	at java.base/sun.nio.ch.ServerSocketChannelImpl.bind(ServerSock
 E               	at org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:339)
 E               	... 19 more
 
-tests/ru/hse/client/TestServerClientSystem.py:67: Failed
+tests/ru/hse/client/TestServerClientSystem.py:72: Failed
 ______ ERROR at setup of TestServerClientSystem.test_client_login_success ______
 
-self = <TestServerClientSystem.TestServerClientSystem object at 0x1034de450>
-tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1034de900>, _basetemp=PosixPath.../folders/sc/lmvptp5j5yb77jyzgvy3ld1m0000gn/T/pytest-of-georgii/pytest-0'), _retention_count=3, _retention_policy='all')
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x101920800>, _basetemp=PosixPath.../folders/sc/lmvptp5j5yb77jyzgvy3ld1m0000gn/T/pytest-of-georgii/pytest-1'), _retention_count=3, _retention_policy='all')
 
-    @pytest.fixture(scope="module", autouse=True)
-    def server_for_tests(self, tmp_path_factory):
-        if os.getenv("SERVER_URL"):
-            yield
+    @pytest.fixture(scope="module")
+    def server_url(tmp_path_factory) -> Iterator[str]:
+        external_url = os.getenv("SERVER_URL")
+        if external_url:
+            yield external_url
             return
     
         java = shutil.which("java")
@@ -389,8 +392,8 @@ tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing
         server_workdir = tmp_path_factory.mktemp("java-server")
         log_path = server_workdir / "server.log"
     
-        with log_path.open("w") as log, Popen(
-            [str(Path(java).resolve()), "-jar", str(jar)],
+        with log_path.open("w", encoding="utf-8") as log, Popen(
+            [str(Path(java).resolve()), "-jar", str(jar), "0"],
             cwd=server_workdir,
             stdin=PIPE,
             stdout=log,
@@ -398,32 +401,33 @@ tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing
             text=True,
         ) as process:
             try:
->               _wait_port(process, "127.0.0.1", 7000)
+>               url = _wait_server(process, log_path)
 
-tests/ru/hse/client/TestServerClientSystem.py:64: 
+tests/ru/hse/client/TestServerClientSystem.py:69: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 process = <Popen: returncode: 1 args: ['<java-home>...>
-host = '127.0.0.1', port = 7000, timeout = 20.0
+log_path = PosixPath('<pytest-temp>')
+timeout = 30.0
 
-    def _wait_port(process: Popen, host: str, port: int, timeout: float = 20.0) -> None:
+    def _wait_server(process: Popen, log_path: Path, timeout: float = 30.0) -> str:
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
             if process.poll() is not None:
 >               raise RuntimeError(f"Java server exited with code {process.returncode}")
 E               RuntimeError: Java server exited with code 1
 
-tests/ru/hse/client/TestServerClientSystem.py:18: RuntimeError
+tests/ru/hse/client/TestServerClientSystem.py:19: RuntimeError
 
 During handling of the above exception, another exception occurred:
 
-self = <TestServerClientSystem.TestServerClientSystem object at 0x1034de450>
-tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x1034de900>, _basetemp=PosixPath.../folders/sc/lmvptp5j5yb77jyzgvy3ld1m0000gn/T/pytest-of-georgii/pytest-0'), _retention_count=3, _retention_policy='all')
+tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing.TagTracerSub object at 0x101920800>, _basetemp=PosixPath.../folders/sc/lmvptp5j5yb77jyzgvy3ld1m0000gn/T/pytest-of-georgii/pytest-1'), _retention_count=3, _retention_policy='all')
 
-    @pytest.fixture(scope="module", autouse=True)
-    def server_for_tests(self, tmp_path_factory):
-        if os.getenv("SERVER_URL"):
-            yield
+    @pytest.fixture(scope="module")
+    def server_url(tmp_path_factory) -> Iterator[str]:
+        external_url = os.getenv("SERVER_URL")
+        if external_url:
+            yield external_url
             return
     
         java = shutil.which("java")
@@ -435,8 +439,8 @@ tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing
         server_workdir = tmp_path_factory.mktemp("java-server")
         log_path = server_workdir / "server.log"
     
-        with log_path.open("w") as log, Popen(
-            [str(Path(java).resolve()), "-jar", str(jar)],
+        with log_path.open("w", encoding="utf-8") as log, Popen(
+            [str(Path(java).resolve()), "-jar", str(jar), "0"],
             cwd=server_workdir,
             stdin=PIPE,
             stdout=log,
@@ -444,32 +448,34 @@ tmp_path_factory = TempPathFactory(_given_basetemp=None, _trace=<pluggy._tracing
             text=True,
         ) as process:
             try:
-                _wait_port(process, "127.0.0.1", 7000)
-                yield
+                url = _wait_server(process, log_path)
+                yield url
             except RuntimeError as error:
->               pytest.fail(f"{error}\n{log_path.read_text(errors='replace')}")
+>               pytest.fail(
+                    f"{error}\n{log_path.read_text(encoding='utf-8', errors='replace')}"
+                )
 E               Failed: Java server exited with code 1
 E               SLF4J(W): Class path contains multiple SLF4J providers.
 E               SLF4J(W): Found provider [ch.qos.logback.classic.spi.LogbackServiceProvider@b1a58a3]
 E               SLF4J(W): Found provider [org.slf4j.simple.SimpleServiceProvider@6438a396]
 E               SLF4J(W): See https://www.slf4j.org/codes.html#multiple_bindings for an explanation.
 E               SLF4J(I): Actual provider is of type [ch.qos.logback.classic.spi.LogbackServiceProvider@b1a58a3]
-E               01:11:17.854 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-E               01:11:18.013 [main] INFO  com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Driver does not support get/set network timeout for connections. (feature not supported)
-E               01:11:18.013 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.hsqldb.jdbc.JDBCConnection@53fdffa1
-E               01:11:18.013 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+E               01:28:22.667 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+E               01:28:22.823 [main] INFO  com.zaxxer.hikari.pool.PoolBase - HikariPool-1 - Driver does not support get/set network timeout for connections. (feature not supported)
+E               01:28:22.823 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.hsqldb.jdbc.JDBCConnection@53fdffa1
+E               01:28:22.824 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
 E               Тестовые данные добавлены.
-E               01:11:18.089 [main] INFO  io.javalin.Javalin - Starting Javalin ...
-E               01:11:18.089 [main] INFO  org.eclipse.jetty.server.Server - jetty-11.0.25; built: 2025-03-13T00:15:57.301Z; git: a2e9fae3ad8320f2a713d4fa29bba356a99d1295; jvm 21.0.8+9-b1038.73
-E               01:11:18.101 [main] ERROR io.javalin.Javalin - Failed to start Javalin
-E               01:11:18.101 [main] INFO  org.eclipse.jetty.server.Server - Stopped Server@1afdd473{STOPPING}[11.0.25,sto=0]
-E               Exception in thread "main" io.javalin.util.JavalinBindException: Port already in use. Make sure no other process is using port 7000 and try again.
+E               01:28:22.895 [main] INFO  io.javalin.Javalin - Starting Javalin ...
+E               01:28:22.896 [main] INFO  org.eclipse.jetty.server.Server - jetty-11.0.25; built: 2025-03-13T00:15:57.301Z; git: a2e9fae3ad8320f2a713d4fa29bba356a99d1295; jvm 21.0.8+9-b1038.73
+E               01:28:22.905 [main] ERROR io.javalin.Javalin - Failed to start Javalin
+E               01:28:22.905 [main] INFO  org.eclipse.jetty.server.Server - Stopped Server@1afdd473{STOPPING}[11.0.25,sto=0]
+E               Exception in thread "main" io.javalin.util.JavalinBindException: Port already in use. Make sure no other process is using port 0 and try again.
 E               	at io.javalin.jetty.JettyServer.start(JettyServer.kt:105)
 E               	at io.javalin.Javalin.start(Javalin.java:123)
 E               	at ru.hse.server.ApiServer.<init>(ApiServer.java:18)
 E               	at ru.hse.server.Server.start(Server.java:16)
 E               	at ru.hse.server.Server.main(Server.java:28)
-E               Caused by: java.io.IOException: Failed to bind to 0.0.0.0/0.0.0.0:7000
+E               Caused by: java.io.IOException: Failed to bind to 0.0.0.0/0.0.0.0:0
 E               	at org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:344)
 E               	at org.eclipse.jetty.server.ServerConnector.open(ServerConnector.java:304)
 E               	at org.eclipse.jetty.server.Server.lambda$doStart$0(Server.java:402)
@@ -495,11 +501,11 @@ E               	at java.base/sun.nio.ch.ServerSocketChannelImpl.bind(ServerSock
 E               	at org.eclipse.jetty.server.ServerConnector.openAcceptChannel(ServerConnector.java:339)
 E               	... 19 more
 
-tests/ru/hse/client/TestServerClientSystem.py:67: Failed
+tests/ru/hse/client/TestServerClientSystem.py:72: Failed
 =========================== short test summary info ============================
 ERROR tests/ru/hse/client/TestServerClientSystem.py::TestServerClientSystem::test_client_register_success
 ERROR tests/ru/hse/client/TestServerClientSystem.py::TestServerClientSystem::test_client_login_success
-76 passed, 2 errors in 5.88s
+76 passed, 2 errors in 5.81s
 ~~~~
 
 Цепочка остановилась на первой неуспешной проверке.
@@ -515,7 +521,6 @@ ERROR tests/ru/hse/client/TestServerClientSystem.py::TestServerClientSystem::tes
 
 ~~~~text
 tests/ru/hse/client/test_api_regressions.py:56: unused attribute 'text' (60% confidence)
-tests/ru/hse/client/TestServerClientSystem.py:40: unused method 'server_for_tests' (60% confidence)
 tests/ru/hse/client/TestServerlessAccountManagerAuth.py:125: unused attribute 'side_effect' (60% confidence)
 tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:111: unused attribute 'side_effect' (60% confidence)
 tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:266: unused attribute 'side_effect' (60% confidence)
@@ -533,74 +538,74 @@ tests/ru/hse/client/TestServerlessClientIntegrationData.py:603: unused attribute
 [main]	INFO	cli include tests: None
 [main]	INFO	cli exclude tests: None
 [main]	INFO	running on Python 3.12.10
-Run started:2026-12-11 22:11:26.504569+00:00
+Run started:2026-12-11 22:28:41.912223+00:00
 
 Test results:
 >> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
    Severity: Low   Confidence: High
    CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
    More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_imports.html#b404-import-subprocess
-   Location: tests/ru/hse/client/TestServerClientSystem.py:6:0
-5	from pathlib import Path
-6	from subprocess import PIPE, STDOUT, Popen, TimeoutExpired
-7	from uuid import uuid4
+   Location: tests/ru/hse/client/TestServerClientSystem.py:7:0
+6	from pathlib import Path
+7	from subprocess import PIPE, STDOUT, Popen, TimeoutExpired
+8	from uuid import uuid4
 
 --------------------------------------------------
 >> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
    Severity: Low   Confidence: High
    CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
    More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b603_subprocess_without_shell_equals_true.html
-   Location: tests/ru/hse/client/TestServerClientSystem.py:55:40
-54	
-55	        with log_path.open("w") as log, Popen(
-56	            [str(Path(java).resolve()), "-jar", str(jar)],
-57	            cwd=server_workdir,
-58	            stdin=PIPE,
-59	            stdout=log,
-60	            stderr=STDOUT,
-61	            text=True,
-62	        ) as process:
-63	            try:
+   Location: tests/ru/hse/client/TestServerClientSystem.py:60:54
+59	
+60	    with log_path.open("w", encoding="utf-8") as log, Popen(
+61	        [str(Path(java).resolve()), "-jar", str(jar), "0"],
+62	        cwd=server_workdir,
+63	        stdin=PIPE,
+64	        stdout=log,
+65	        stderr=STDOUT,
+66	        text=True,
+67	    ) as process:
+68	        try:
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
    Severity: Low   Confidence: High
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
-   Location: tests/ru/hse/client/TestServerClientSystem.py:77:8
-76	        account = self.client.register(login, "somePassword")
-77	        assert account is not None
-78	        assert account.active_session
+   Location: tests/ru/hse/client/TestServerClientSystem.py:90:8
+89	        account = system_client.register(login, "somePassword")
+90	        assert account is not None
+91	        assert account.active_session
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
    Severity: Low   Confidence: High
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
-   Location: tests/ru/hse/client/TestServerClientSystem.py:78:8
-77	        assert account is not None
-78	        assert account.active_session
-79	        self.client.logout(account)
+   Location: tests/ru/hse/client/TestServerClientSystem.py:91:8
+90	        assert account is not None
+91	        assert account.active_session
+92	        system_client.logout(account)
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
    Severity: Low   Confidence: High
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
-   Location: tests/ru/hse/client/TestServerClientSystem.py:87:8
-86	        account = self.client.login(login, "somePassword")
-87	        assert account is not None
-88	        assert account.active_session
+   Location: tests/ru/hse/client/TestServerClientSystem.py:100:8
+99	        account = system_client.login(login, "somePassword")
+100	        assert account is not None
+101	        assert account.active_session
 
 --------------------------------------------------
 >> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
    Severity: Low   Confidence: High
    CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
    More Info: https://bandit.readthedocs.io/en/1.9.2/plugins/b101_assert_used.html
-   Location: tests/ru/hse/client/TestServerClientSystem.py:88:8
-87	        assert account is not None
-88	        assert account.active_session
-89	        self.client.logout(account)
+   Location: tests/ru/hse/client/TestServerClientSystem.py:101:8
+100	        assert account is not None
+101	        assert account.active_session
+102	        system_client.logout(account)
 
 --------------------------------------------------
 >> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
@@ -2696,7 +2701,7 @@ Test results:
 --------------------------------------------------
 
 Code scanned:
-	Total lines of code: 1375
+	Total lines of code: 1384
 	Total lines skipped (#nosec): 0
 	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
 
