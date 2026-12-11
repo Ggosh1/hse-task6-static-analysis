@@ -98,7 +98,6 @@ class AccountManager:
             login,
             response,
             (OperationResponse.ALREADY_INITIATED,),
-            zero_session_allowed=False,
         )
 
     def call_login(self, login: str, password: str) -> OperationResponse:
@@ -110,7 +109,6 @@ class AccountManager:
                 OperationResponse.NO_USER_INCORRECT_PASSWORD,
                 OperationResponse.ALREADY_LOGGED,
             ),
-            zero_session_allowed=True,
         )
 
     def _auth_response(
@@ -118,8 +116,6 @@ class AccountManager:
         login: str,
         response: OperationResponse,
         remote_codes: tuple[int, ...],
-        *,
-        zero_session_allowed: bool,
     ) -> OperationResponse:
         if response.code in (
             OperationResponse.CONNECTION_ERROR,
@@ -129,11 +125,7 @@ class AccountManager:
             return response
 
         session = response.body
-        if (
-            response.code == OperationResponse.SUCCEED
-            and type(session) is int
-            and (zero_session_allowed or session != 0)
-        ):
+        if response.code == OperationResponse.SUCCEED and type(session) is int:
             account = Account(login)
             account.active_session = session
             account.init_data_storage(self.server_accounts_data)
@@ -143,7 +135,7 @@ class AccountManager:
 
     def call_logout(self, account: Account) -> OperationResponse:
         session = account.get_active_session()
-        if not session:
+        if session is None:
             return OperationResponse(OperationResponse.NOT_LOGGED)
 
         response = self.server_auth_data.logout(account.get_login(), session)
