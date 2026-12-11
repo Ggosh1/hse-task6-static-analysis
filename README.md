@@ -1,0 +1,1 @@
+# hse-task6-static-analysis
