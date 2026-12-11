@@ -16,7 +16,7 @@ python scripts/static_analysis.py
 Скрипт запускает Black, Flake8, Flake8 Cognitive Complexity, Pyrefly, Vulture,
 Bandit и pytest. При неуспешной проверке он записывает её вывод и код завершения в
 `static-analysis.md` и возвращает этот код. Системные тесты запускают приложенный
-Java-сервер на локальном порту 7000.
+Java-сервер на динамически выделяемом локальном порту.
 
 ## Отчёт
 
